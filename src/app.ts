@@ -10,7 +10,7 @@ app.use(express.json());              // JSON im Request-Body lesen
 app.use(logger);                      // vor den Routen -> sieht jede Anfrage
 
 app.get("/", (req, res) => {
-  res.send("Willkommen bei der Rezepte-API 👋 – jetzt live auf Vercel 🚀");
+  res.send("Willkommen bei der Rezepte-API 👋 – jetzt im Docker-Container 🐳");
 });
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });

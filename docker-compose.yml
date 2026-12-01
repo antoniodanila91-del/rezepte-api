@@ -13,6 +13,35 @@ services:
       - "5433:5432" # links = Port auf meinem Rechner (5433), rechts = Port im Container (5432)
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d   # NEU: Schema+Seed beim ersten Start (nur bei leerem Volume)
+    # Bonus: Docker fragt regelmäßig nach "Bist du bereit?"
+    # pg_isready ist ein kleines Programm, das im Postgres-Image schon dabei ist.
+    # -h localhost = über das Netzwerk fragen (nicht über den internen Socket). So meldet die DB
+    # erst "bereit", wenn sie nach dem Einrichten mit db-init wirklich für alle erreichbar ist.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s           # alle 5 Sekunden fragen
+      timeout: 5s            # nach 5 Sekunden ohne Antwort gilt die Frage als gescheitert
+      retries: 5             # nach 5 Fehlversuchen hintereinander gilt die DB als "unhealthy"
+
+  api:
+    container_name: rezepte-api
+    build: .                 # Image aus meiner Dockerfile bauen
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy   # Bonus: api startet erst, wenn der Healthcheck der db "healthy" meldet
+    env_file:
+      - .env                 # DB_USER / DB_PASSWORD / DB_NAME / DB_PORT laden
+    environment:
+      # Im Compose-Netz wird die DB über den Service-NAMEN "db" erreicht,
+      # nicht über localhost. Überschreibt DB_HOST aus der .env.
+      DB_HOST: db
+      # Meine .env hat DB_PORT=5433 (das ist der Port auf meinem Mac, links bei "5433:5432").
+      # Im Compose-Netz spricht die api die DB aber direkt an -> Container-Port 5432 (rechts).
+      DB_PORT: "5432"
 
 volumes:
   pgdata:
