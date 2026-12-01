@@ -1,0 +1,50 @@
+/* Grundfarben der Seite – hell und dunkel (je nach Einstellung am Mac) */
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --text: #4a4038;
+  --text-h: #1f1a16;
+  --muted: #857a70;
+  --border: #e9e2d8;
+  --accent: #b84f24;
+  --accent-bg: #fbeee7;
+  --shadow: 0 1px 2px rgba(31, 26, 22, 0.06), 0 4px 12px rgba(31, 26, 22, 0.06);
+  --shadow-hover: 0 2px 4px rgba(31, 26, 22, 0.08), 0 12px 24px rgba(31, 26, 22, 0.1);
+  --radius: 14px;
+
+  font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17140f;
+    --card: #221e18;
+    --text: #d6cdc2;
+    --text-h: #f5efe7;
+    --muted: #a0958a;
+    --border: #3a332a;
+    --accent: #f08a5d;
+    --accent-bg: #3a2519;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-h);
+  margin: 0;
+}

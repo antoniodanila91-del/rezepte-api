@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import recipesRouter from "./recipes/recipes.router.ts";
 import { logger } from "./middlewares/logger.ts";
 import { errorHandler } from "./middlewares/error.middleware.ts";
@@ -6,6 +7,13 @@ import { errorHandler } from "./middlewares/error.middleware.ts";
 import { getPostgresPool } from "./pool.postgres.ts";
 
 const app = express();
+
+// Bonus 3.2: CORS-Alternative zum Vite-Proxy.
+// Das Backend schreibt in jede Antwort "Access-Control-Allow-Origin: http://localhost:5173".
+// Damit erlaubt es dem Browser, die Antwort an das Frontend auf Port 5173 weiterzugeben.
+// Andere Seiten (andere Origins) bekommen diese Erlaubnis NICHT.
+app.use(cors({ origin: "http://localhost:5173" }));
+
 app.use(express.json());              // JSON im Request-Body lesen
 app.use(logger);                      // vor den Routen -> sieht jede Anfrage
 

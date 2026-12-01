@@ -1,0 +1,142 @@
+/* Bonus: Styling – Rezepte als Karten */
+
+.seite {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.kopf {
+  margin-bottom: 32px;
+}
+.kopf h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+.kopf p {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* Raster: so viele Karten nebeneinander, wie (mind. 260px breit) hineinpassen */
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Eine Karte ist ein Button -> mit Maus UND Tastatur (Tab + Enter) bedienbar */
+.karte {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.karte:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+.karte:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.karte h2 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.karte-link {
+  margin-top: auto;            /* schiebt den Link ganz nach unten in der Karte */
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* kleine "Pillen" für Minuten und Portionen */
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.info {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  border-radius: 999px;
+}
+
+/* Detailansicht */
+.zurueck {
+  margin-bottom: 24px;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.zurueck:hover {
+  text-decoration: underline;
+}
+
+.detail {
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.detail h2 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+}
+.detail h3 {
+  margin: 28px 0 8px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.zutaten {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.zutaten li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.zutaten li:last-child {
+  border-bottom: none;
+}
+.menge {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hinweis {
+  color: var(--muted);
+}
+.fehler {
+  color: var(--accent);
+}

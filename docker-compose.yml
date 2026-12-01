@@ -26,7 +26,7 @@ services:
 
   api:
     container_name: rezepte-api
-    build: .                 # Image aus meiner Dockerfile bauen
+    build: ./backend         # Image aus backend/Dockerfile bauen (Monorepo, Aufgabe 3.2)
     restart: always
     ports:
       - "3000:3000"
@@ -42,6 +42,14 @@ services:
       # Meine .env hat DB_PORT=5433 (das ist der Port auf meinem Mac, links bei "5433:5432").
       # Im Compose-Netz spricht die api die DB aber direkt an -> Container-Port 5432 (rechts).
       DB_PORT: "5432"
+
+  frontend:
+    build: ./frontend         # Image aus frontend/Dockerfile bauen (Aufgabe 3.2)
+    container_name: rezepte-frontend
+    ports:
+      - "5173:5173"           # Vite-Dev-Server
+    depends_on:
+      - api                   # Frontend startet nach dem Backend
 
 volumes:
   pgdata:
